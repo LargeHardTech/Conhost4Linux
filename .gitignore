@@ -1,0 +1,46 @@
+# ---------- Visual Studio / .NET ----------
+
+## IDE 文件
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## 构建输出
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ww]in32/
+Build/
+publish/
+publish-*/
+
+## NuGet
+.nuget/
+packages/
+*.nupkg
+*.snupkg
+
+## 测试
+[Tt]est[Rr]esult*/
+*.trx
+
+## 原生/调试符号
+*.pdb
+
+## 其他杂项
+*.log
+*.tmp
+.DS_Store
+
+# ---------- 项目特有 ----------
+# 本地工作记忆，不推送到公开仓库
+.workbuddy/

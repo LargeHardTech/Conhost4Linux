@@ -1,0 +1,69 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:conhost.ViewModels"
+        xmlns:controls="using:conhost.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="conhost.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="900" Height="600"
+        MinWidth="420" MinHeight="258"
+        WindowDecorations="None"
+        Background="White"
+        Icon="/Assets/cmd-icon.png"
+        Title="{Binding WindowTitle}">
+
+    <Grid RowDefinitions="30,*">
+        <!-- ============ 标题栏（自绘，conhost 风格） ============ -->
+        <Border Grid.Row="0" Background="#F3F3F3" BorderBrush="#D9D9D9" BorderThickness="0,0,0,1"
+                x:Name="TitleBar">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                <!-- CMD 风格图标 -->
+                <Border Grid.Column="0" Width="20" Height="20" Margin="8,0,6,0"
+                        CornerRadius="2" VerticalAlignment="Center"
+                        Background="Transparent">
+                    <Image Source="avares://conhost/Assets/cmd-icon.png"
+                           Width="20" Height="20"
+                           StretchDirection="Both" Stretch="Uniform"/>
+                </Border>
+
+                <TextBlock Grid.Column="1" Text="{Binding WindowTitle}"
+                           FontSize="12" Foreground="#2B2B2B" VerticalAlignment="Center"/>
+
+                <!-- 窗口控制按钮 -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="0">
+                    <Button x:Name="MinButton" Content="&#x2013;" Width="44" Height="30"
+                            FontSize="14" Background="Transparent" BorderThickness="0"
+                            Classes="titlebar-btn"/>
+                    <Button x:Name="MaxButton" Content="&#x25A1;" Width="44" Height="30"
+                            FontSize="13" Background="Transparent" BorderThickness="0"
+                            Classes="titlebar-btn"/>
+                    <Button x:Name="CloseButton" Content="&#x2715;" Width="44" Height="30"
+                            FontSize="13" Background="Transparent" BorderThickness="0"
+                            Classes="titlebar-btn-close"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============ 终端区 + 滚动条 ============ -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+            <controls:TerminalControl x:Name="Term" Grid.Column="0"/>
+            <controls:ClassicScrollBar x:Name="Scroll" Grid.Column="1"/>
+        </Grid>
+
+        <!-- ============ 右下角 resize 手柄（conhost 3D 斜纹，覆盖整个终端区右下角） ============ -->
+        <Border x:Name="ResizeGrip" Grid.Row="1" Grid.ColumnSpan="2" Width="16" Height="16"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Background="Transparent" Cursor="BottomRightCorner">
+            <Panel>
+                <Line StartPoint="1,15" EndPoint="15,1" Stroke="#808080" StrokeThickness="1"/>
+                <Line StartPoint="6,15" EndPoint="15,6" Stroke="#808080" StrokeThickness="1"/>
+                <Line StartPoint="11,15" EndPoint="15,11" Stroke="#808080" StrokeThickness="1"/>
+                <Line StartPoint="0,14" EndPoint="14,0" Stroke="#FFFFFF" StrokeThickness="1"/>
+                <Line StartPoint="5,14" EndPoint="14,5" Stroke="#FFFFFF" StrokeThickness="1"/>
+                <Line StartPoint="10,14" EndPoint="14,10" Stroke="#FFFFFF" StrokeThickness="1"/>
+            </Panel>
+        </Border>
+    </Grid>
+</Window>

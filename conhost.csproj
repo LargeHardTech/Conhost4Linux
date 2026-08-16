@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>conhost</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- exe 文件图标（任务栏/资源管理器显示用） -->
+    <ApplicationIcon>Assets\cmd-icon.ico</ApplicationIcon>
+
+    <!-- 单文件发布：托管 DLL + native 库（.dll/.so）全部打进一个可执行文件，
+         运行时自解压 native 库到 $HOME/.net（Linux）/ %TEMP%\.net（Windows）。
+         发布命令：
+           Windows:  dotnet publish -c Release -r win-x64
+           Linux:    dotnet publish -c Release -r linux-x64
+         NuGet 的 runtimes 依赖会按 RID 自动选择对应平台的 native 库
+         （win-x64 只打包 .dll，linux-x64 只打包 .so），无需手动判断。 -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- 压缩可减小体积（约一半），但每次启动要解压、明显拖慢终端冷启动，默认不压缩 -->
+    <!-- Release 发布不带调试符号（.pdb），输出目录只留单文件 -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+
+    <!-- Avalonia 编译绑定 -->
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <!-- cmd-icon.ico 只用于 ApplicationIcon（exe 文件图标），不打包进 Avalonia 资源 -->
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\*.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.0" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Porta.Pty" Version="1.0.7" />
+  </ItemGroup>
+
+  <!-- 发布后删除输出目录里残留的 .pdb 调试符号（SkiaSharp/HarfBuzz 的 native pdb 很大） -->
+  <Target Name="RemovePdbsAfterPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <_PdbsToDelete Include="$(PublishDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_PdbsToDelete)" />
+  </Target>
+</Project>
